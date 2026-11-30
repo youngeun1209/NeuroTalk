@@ -667,6 +667,15 @@ def main(args):
         
     args.writer.flush()
 
+def str2bool(v):
+    # argparse's type=bool turns any non-empty string, including 'False', into True
+    if v.lower() in ('true', 't', 'yes', 'y', '1'):
+        return True
+    if v.lower() in ('false', 'f', 'no', 'n', '0'):
+        return False
+    raise argparse.ArgumentTypeError('expected True or False, got {!r}'.format(v))
+
+
 if __name__ == '__main__':
 
     dataDir = './dataset'
@@ -679,9 +688,9 @@ if __name__ == '__main__':
     parser.add_argument('--dataLoc', type=str, default=dataDir)
     parser.add_argument('--config', type=str, default='./config.json')
     parser.add_argument('--logDir', type=str, default=logDir)
-    parser.add_argument('--resume', type=bool, default=False)
-    parser.add_argument('--pretrain', type=bool, default=False)
-    parser.add_argument('--prefreeze', type=bool, default=False)
+    parser.add_argument('--resume', type=str2bool, default=False)
+    parser.add_argument('--pretrain', type=str2bool, default=False)
+    parser.add_argument('--prefreeze', type=str2bool, default=False)
     parser.add_argument('--gpuNum', type=list, default=[0])
     parser.add_argument('--batch_size', type=int, default=26)
     parser.add_argument('--sub', type=str, default='sub1')
